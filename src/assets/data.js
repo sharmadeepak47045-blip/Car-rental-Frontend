@@ -1,0 +1,66 @@
+import car_image_1 from "../assets/images/car_image_1.webp"
+
+const cars = [
+  {
+    name: "BMW X5",
+    type: "SUV • 2006",
+    price: 300,
+    image: car_image_1,
+    seats: "4 Seats",
+    fuel: "Hybrid",
+    gear: "Semi-Automatic",
+    location: "New York",
+  },
+  {
+    name: "Toyota Corolla",
+    type: "Sedan • 2021",
+    price: 130,
+    image: car_image_1,
+    seats: "4 Seats",
+    fuel: "Diesel",
+    gear: "Automatic",
+    location: "Los Angeles",
+  },
+  {
+    name: "BMW X5",
+    type: "SUV • 2006",
+    price: 300,
+    image: car_image_1,
+    seats: "4 Seats",
+    fuel: "Hybrid",
+    gear: "Semi-Automatic",
+    location: "New York",
+  },
+  {
+    name: "BMW X5",
+    type: "SUV • 2006",
+    price: 300,
+    image: car_image_1,
+    seats: "4 Seats",
+    fuel: "Hybrid",
+    gear: "Semi-Automatic",
+    location: "New York",
+  },
+  {
+    name: "BMW X5",
+    type: "SUV • 2006",
+    price: 300,
+    image: car_image_1,
+    seats: "4 Seats",
+    fuel: "Hybrid",
+    gear: "Semi-Automatic",
+    location: "New York",
+  },
+  {
+    name: "BMW X5",
+    type: "SUV • 2006",
+    price: 300,
+    image: car_image_1,
+    seats: "4 Seats",
+    fuel: "Hybrid",
+    gear: "Semi-Automatic",
+    location: "New York",
+  },
+];
+
+export default cars;
