@@ -1,25 +1,33 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
-
 import car_logo from "../assets/car_logo.svg";
-import avtar_logo from "../assets/avtar_logo.jpg"
+import avtar_logo from "../assets/avtar_logo.jpg";
+import { AuthContext } from "../context/AuthContext";
 
 export default function Header() {
   const [navOpen, setNavOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(null); 
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
+  const { user: contextUser, logout } = useContext(AuthContext); 
   const navigate = useNavigate();
   const location = useLocation();
   const dropdownRef = useRef(null);
 
-  // Load user from localStorage
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     if (storedUser) setUser(JSON.parse(storedUser));
   }, []);
+
+  useEffect(() => {
+    if (contextUser) {
+      setUser(contextUser);
+    } else {
+      setUser(null);
+    }
+  }, [contextUser]);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -31,9 +39,9 @@ export default function Header() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-console.log(dropdownOpen,"===drop")
+
   const handleLogout = () => {
-    localStorage.removeItem("user");
+    logout(); //  clears context + localStorage
     setUser(null);
     setDropdownOpen(false);
     navigate("/");
@@ -84,7 +92,7 @@ console.log(dropdownOpen,"===drop")
           {user ? (
             <div ref={dropdownRef} className="relative">
               <img
-                src={avtar_logo|| profileImg}
+                src={user?.profileImage || avtar_logo} // ✅ FIXED
                 alt="Profile"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
                 className="w-10 h-10 rounded-full object-cover cursor-pointer border hover:ring-2 hover:ring-indigo-500"

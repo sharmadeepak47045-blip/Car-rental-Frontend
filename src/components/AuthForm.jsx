@@ -9,7 +9,6 @@ const AuthForm = ({ type = "login", onSubmit ,handleClose}) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -57,7 +56,7 @@ const AuthForm = ({ type = "login", onSubmit ,handleClose}) => {
                 type="text"
                 name="name"
                 value={formData.name}
-                placeholder="name"
+                placeholder=" Enter your name"
                 onChange={handleChange}
                 className="w-full px-4 py-2 border rounded-lg bg-blue-50 focus:ring-2 focus:ring-blue-500"
                 required
@@ -70,7 +69,7 @@ const AuthForm = ({ type = "login", onSubmit ,handleClose}) => {
             <input
               type="email"
               name="email"
-              placeholder="test@gmail.com"
+              placeholder="Enter your email"
               value={formData.email}
               onChange={handleChange}
               className="w-full px-4 py-2 border rounded-lg bg-blue-50 focus:ring-2 focus:ring-blue-500"
@@ -83,7 +82,7 @@ const AuthForm = ({ type = "login", onSubmit ,handleClose}) => {
             <input
               type="password"
               name="password"
-              placeholder="********"
+              placeholder="Enter your password"
               value={formData.password}
               onChange={handleChange}
               className="w-full px-4 py-2 border rounded-lg bg-blue-50 focus:ring-2 focus:ring-blue-500"
