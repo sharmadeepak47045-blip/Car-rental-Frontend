@@ -6,10 +6,8 @@ export default function AllCars() {
 
   return (
     <>
-      {/* Hero Section */}
       <section className="bg-gray-50 py-20 text-center relative">
         
-        {/* BACK BUTTON */}
         <button
           onClick={() => navigate(-1)}
           className="absolute left-6 top-6 flex items-center gap-2

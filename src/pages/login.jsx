@@ -8,44 +8,47 @@ import { AuthContext } from "../context/AuthContext";
 const Login = () => {
   const API = import.meta.env.VITE_API_BASE_URL;
   const navigate = useNavigate();
-  const { login } = useContext(AuthContext); //  ADD
+  const { login } = useContext(AuthContext);
 
-  const handleLogin = async (data) => {
+  const handleLogin = async ({ email, password }) => {
     try {
-      const res = await axios.post(`${API}/login`, {
-        email: data.email,
-        password: data.password
+      const { data } = await axios.post(`${API}/login`, { email, password });
+
+      if (!data?.success) {
+        return toast.error(data?.message || "Login failed");
+      }
+
+      toast.success("Login successful!");
+
+      const { token, user = {} } = data;
+
+      login({
+        token,
+        name: user.name,
+        email: user.email,
+        role: user.role,
       });
 
-      if (res.data?.success) {
-        toast.success("Login successful!", { duration: 2000 });
+      const redirectPath =
+        user.role === "admin" ? "/admin/dashboard" : "/";
 
-        const userObj = res.data.user || {};
-        const userData = {
-          token: res.data.token || "",
-          name: userObj.name || "",
-          email: userObj.email || "",
-          profileImage: userObj.profileImage || ""
-        };
-
-        login(userData); 
-
-        setTimeout(() => navigate("/", { replace: true }), 1500);
-      } else {
-        toast.error(res.data?.message || "Login failed");
-      }
+      navigate(redirectPath, { replace: true });
     } catch (error) {
       toast.error(
         error.response?.data?.message || "Something went wrong"
       );
     }
   };
-  const handleClose = () => {
-    navigate("/", { replace: true });
-  };
 
+  const handleClose = () => navigate("/");
 
-  return <AuthForm type="login" onSubmit={handleLogin} handleClose={handleClose} />;
+  return (
+    <AuthForm
+      type="login"
+      onSubmit={handleLogin}
+      handleClose={handleClose}
+    />
+  );
 };
 
 export default Login;

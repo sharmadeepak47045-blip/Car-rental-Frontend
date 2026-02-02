@@ -69,11 +69,10 @@ export default function Header() {
           <img src={car_logo} alt="Car Rental Logo" className="h-12" />
         </button>
 
-        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-12 text-lg font-semibold">
           <button onClick={() => goToSection("home")}>Home</button>
           <button onClick={() => goToSection("cars")}>Cars</button>
-          <button onClick={() => goToSection("experience")}>Experience</button>
+          <button onClick={() => goToSection("experience")}>My booking</button>
 
           <div className="relative">
             <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl" />

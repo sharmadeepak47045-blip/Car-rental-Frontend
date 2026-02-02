@@ -67,7 +67,6 @@ const Profile = () => {
           </div>
         </section>
 
-        {/* Edit Button */}
         <div className="flex justify-end">
           <button className="px-8 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition">
             Edit Profile
